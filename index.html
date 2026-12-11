@@ -111,6 +111,8 @@ $('chatForm').addEventListener('submit',async e=>{
   try{
     const limit={basic:6,medium:20,pro:40}[data.memory]||6;
     const messages=c.messages.slice(-limit).map(m=>({role:m.role,content:m.content}));
+    const memoryId = data.memoryId || (data.memoryId = crypto.randomUUID());
+save();
     const res=await fetch(data.apiUrl||'/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages,instructions:data.personality,memoryId})});
     if(!res.ok)throw new Error(await res.text()||'Erro ao consultar a API');
     const reader=res.body.getReader(),decoder=new TextDecoder();let buffer='',answer='';pending.textContent='';
